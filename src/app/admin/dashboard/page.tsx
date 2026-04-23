@@ -241,7 +241,10 @@ export default async function AdminDashboard() {
           <h2 className="text-xl font-bold text-gray-800">System Settings</h2>
         </div>
         <div className="p-6">
-          <form action={updateServiceArea} className="max-w-md space-y-4">
+          <form action={async (formData: FormData) => {
+            'use server';
+            await updateServiceArea(formData);
+          }} className="max-w-md space-y-4">
             <div>
               <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Global Service Area (Navbar)</label>
               <div className="flex gap-2">
